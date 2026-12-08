@@ -1,0 +1,941 @@
+
+/* =====================================================
+   SCR - THE POWER SWITCH
+   CINEMATIC ELECTRONICS PRESENTATION
+   ===================================================== */
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #050b1c;
+    --bg2: #0b1731;
+    --card: rgba(17, 35, 65, 0.85);
+    --cyan: #42e5dc;
+    --blue: #438bff;
+    --gold: #ffbd59;
+    --white: #f4f8ff;
+    --muted: #aabbd4;
+    --border: rgba(66, 229, 220, 0.3);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 15%, #122b58 0%, transparent 42%),
+        radial-gradient(ellipse at 85% 85%, #101f42 0%, transparent 40%),
+        var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* 2. BACKGROUND GRID */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(66,229,220,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(66,229,220,0.025) 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+main,
+header,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* 3. TOP HEADER */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 11, 28, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--cyan);
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-left: 8px;
+}
+
+.top-info {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#counter {
+    color: var(--cyan);
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+/* 4. MAIN SLIDES */
+
+main {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 65px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 95px 9% 115px;
+    animation: slideEnter 0.65s ease;
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@keyframes slideEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 5. TEXT STYLING */
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+h1 span,
+h2 span {
+    color: var(--cyan);
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 52px);
+    margin-bottom: 28px;
+    font-weight: 800;
+}
+
+h3 {
+    color: var(--cyan);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 13px;
+}
+
+.subtitle {
+    font-size: 18px;
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* 6. INTRODUCTION / HERO */
+
+.hero {
+    min-height: 100vh;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1.3;
+    max-width: 760px;
+}
+
+.hero-content h1 {
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #8ef7ef,
+        #438bff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin-top: 25px;
+}
+
+.hero-content > p:not(.eyebrow) {
+    max-width: 650px;
+    margin-top: 15px;
+}
+
+.hero-chip {
+    flex: 0 0 300px;
+    height: 300px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.chip {
+    width: 145px;
+    height: 145px;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #123d70, #07152c);
+    border: 2px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 42px;
+    font-weight: 900;
+    box-shadow:
+        0 0 25px rgba(66,229,220,0.4),
+        inset 0 0 25px rgba(66,229,220,0.15);
+    z-index: 2;
+}
+
+.hero-chip p {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 28px;
+}
+
+.orbit {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(66,229,220,0.4);
+    border-radius: 50%;
+    animation: rotateOrbit 12s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 20px var(--cyan);
+}
+
+.orbit::before {
+    top: 15px;
+    left: 50px;
+}
+
+.orbit::after {
+    bottom: 20px;
+    right: 45px;
+}
+
+@keyframes rotateOrbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.electron {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 18px var(--cyan);
+}
+
+.e1 {
+    top: 30px;
+    left: 30px;
+    animation: floatElectron 3s infinite alternate;
+}
+
+.e2 {
+    bottom: 60px;
+    right: 15px;
+    animation: floatElectron 4s infinite alternate-reverse;
+}
+
+.e3 {
+    top: 55px;
+    right: 20px;
+    animation: floatElectron 2.5s infinite alternate;
+}
+
+@keyframes floatElectron {
+    to {
+        transform: translate(15px, -20px);
+    }
+}
+
+/* 7. BUTTONS */
+
+.primary,
+.secondary {
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px 8px 10px 0;
+    transition: 0.3s ease;
+}
+
+.primary {
+    color: #041321;
+    background: linear-gradient(120deg, var(--cyan), #55a9ff);
+    box-shadow: 0 0 20px rgba(66,229,220,0.2);
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(66,229,220,0.5);
+}
+
+.secondary {
+    color: var(--cyan);
+    background: transparent;
+    border: 1px solid var(--cyan);
+}
+
+.secondary:hover {
+    background: rgba(66,229,220,0.12);
+}
+
+/* 8. CARDS AND COLUMNS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 12px 35px rgba(66,229,220,0.1);
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.three-column {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.symbol {
+    font-size: 65px;
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tags span {
+    color: var(--cyan);
+    background: rgba(66,229,220,0.08);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+/* 9. SCR CONSTRUCTION DIAGRAM */
+
+.construction {
+    width: min(100%, 620px);
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 25px;
+}
+
+.terminal {
+    width: 100%;
+    padding: 13px;
+    text-align: center;
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid var(--cyan);
+    border-radius: 8px;
+    background: rgba(66,229,220,0.07);
+}
+
+.layer {
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-size: 23px;
+    font-weight: 900;
+    color: #071321;
+    transition: 0.3s ease;
+}
+
+.layer:hover {
+    filter: brightness(1.2);
+}
+
+.layer.p {
+    background: linear-gradient(90deg, #ff7890, #ffb1b9);
+}
+
+.layer.n {
+    background: linear-gradient(90deg, #48b9ff, #83e2ff);
+}
+
+.layer small {
+    position: absolute;
+    right: 12px;
+    font-size: 9px;
+    color: #071321;
+}
+
+.junction {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 7px;
+}
+
+.gate-label {
+    align-self: flex-start;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* 10. JUNCTION COLOURS */
+
+.cyan {
+    color: var(--cyan);
+}
+
+.orange {
+    color: var(--gold);
+}
+
+/* 11. OPERATING MODE BUTTONS */
+
+.mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.mode-buttons button,
+.application-grid button {
+    padding: 14px 20px;
+    color: var(--white);
+    background: #102448;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.mode-buttons button:hover,
+.mode-buttons button.selected,
+.application-grid button:hover,
+.application-grid button.selected {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: rgba(66,229,220,0.12);
+    box-shadow: 0 0 18px rgba(66,229,220,0.15);
+}
+
+.mode-card {
+    text-align: center;
+}
+
+.mode-layers {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 650px;
+    margin: 15px auto 30px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mode-layers .layer {
+    min-height: 85px;
+    flex: 1;
+    font-size: 19px;
+}
+
+#particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* 12. GATE TRIGGERING CIRCUIT */
+
+.circuit {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+}
+
+.battery {
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.circuit-line {
+    width: 45px;
+    height: 3px;
+    background: var(--cyan);
+}
+
+.scr-symbol {
+    width: 90px;
+    height: 90px;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--cyan);
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(66,229,220,0.2);
+}
+
+.gate-line {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* 13. TWO-TRANSISTOR ANALOGY */
+
+.transistor-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 320px;
+}
+
+.feedback-animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 30px 0;
+}
+
+.transistor {
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--blue);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: var(--white);
+    font-size: 22px;
+    font-weight: bold;
+    background: #102448;
+    transition: 0.4s;
+}
+
+.transistor.q1 {
+    border-color: #ff8a9d;
+}
+
+.transistor.q2 {
+    border-color: var(--cyan);
+}
+
+.feedback {
+    font-size: 45px;
+    color: var(--gold);
+    animation: feedbackRotate 4s linear infinite;
+}
+
+@keyframes feedbackRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 14. EQUATIONS */
+
+.equations {
+    max-width: 900px;
+}
+
+.equations p {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+}
+
+.final-equation {
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background: rgba(66,229,220,0.08);
+    border: 1px solid var(--cyan);
+    color: var(--gold);
+    font-size: clamp(17px, 2.3vw, 24px);
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* 15. V-I GRAPH */
+
+.graph {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    margin: 10px auto;
+}
+
+/* 16. CURRENT SLIDER */
+
+input[type="range"] {
+    width: 100%;
+    margin: 25px 0;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+#currentValue {
+    color: var(--cyan);
+    margin-top: 10px;
+}
+
+/* 17. APPLICATION GRID */
+
+.application-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 10px 0 25px;
+}
+
+.application-grid button {
+    min-height: 65px;
+}
+
+.app-visual {
+    font-size: 65px;
+    text-align: center;
+    margin: 15px;
+    transition: 0.3s ease;
+}
+
+.video-placeholder {
+    min-height: 100px;
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px dashed var(--cyan);
+    border-radius: 12px;
+    background: rgba(66,229,220,0.05);
+    color: var(--cyan);
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* 18. FINAL SLIDE */
+
+.final-slide {
+    text-align: center;
+    align-items: center;
+}
+
+.final-slide h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    background: linear-gradient(90deg, white, var(--cyan), var(--blue));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.final-slide p {
+    margin: 25px 0;
+}
+
+/* 19. FOOTER NAVIGATION */
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 65px;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: rgba(5,11,28,0.95);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+}
+
+footer button {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #102448;
+    color: var(--cyan);
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+footer button:hover {
+    background: var(--cyan);
+    color: #061321;
+}
+
+.progress {
+    flex: 1;
+    height: 5px;
+    max-width: 450px;
+    background: #1a2c4c;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    box-shadow: 0 0 12px var(--cyan);
+    transition: width 0.4s ease;
+}
+
+#slideName {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    min-width: 130px;
+}
+
+/* 20. SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #244c7d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cyan);
+}
+
+/* 21. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column !important;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-chip {
+        flex-basis: 240px;
+        height: 240px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .three-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .slide {
+        padding: 95px 6% 110px;
+    }
+
+    .two-column,
+    .three-column {
+        grid-template-columns: 1fr;
+    }
+
+    .application-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topbar {
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .logo span {
+        display: none;
+    }
+
+    .top-info {
+        font-size: 9px;
+    }
+
+    #counter {
+        margin-left: 5px;
+    }
+
+    .mode-layers .layer {
+        min-height: 65px;
+        font-size: 15px;
+    }
+
+    footer {
+        padding: 8px 3%;
+        gap: 8px;
+    }
+
+    #slideName {
+        display: none;
+    }
+
+    .progress {
+        max-width: none;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .application-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mode-buttons {
+        flex-direction: column;
+    }
+
+    .mode-buttons button {
+        width: 100%;
+    }
+
+    .hero-chip {
+        transform: scale(0.85);
+    }
+
+}

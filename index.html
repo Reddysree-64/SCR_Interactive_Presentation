@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR | The Power Switch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">⚡ SCR <span>THE POWER SWITCH</span></div>
+  <div class="top-info">INTERACTIVE ELECTRONICS LAB <span id="counter">01 / 14</span></div>
+</header>
+
+<main>
+
+<section class="slide active hero">
+  <div class="hero-content">
+    <p class="eyebrow">ELECTRONICS • POWER SEMICONDUCTORS</p>
+    <h1>Silicon Controlled<br><span>Rectifier</span></h1>
+    <h3>A tiny gate pulse. A powerful change in current.</h3>
+    <p>Explore SCR construction, working, two-transistor analogy and V-I characteristics through interactive demonstrations.</p>
+    <button class="primary" onclick="nextSlide()">Enter the laboratory →</button>
+  </div>
+  <div class="hero-chip">
+    <div class="orbit"></div>
+    <div class="chip">SCR</div>
+    <span class="electron e1"></span>
+    <span class="electron e2"></span>
+    <span class="electron e3"></span>
+    <p>PNPN SEMICONDUCTOR</p>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">01 / INTRODUCTION</p>
+  <h2>What is an <span>SCR?</span></h2>
+  <div class="two-column">
+    <div class="card">
+      <h1 class="symbol">SCR</h1>
+      <h3>Silicon Controlled Rectifier</h3>
+      <p>A four-layer P-N-P-N, three-junction and three-terminal unidirectional power semiconductor device. It is triggered by a small gate pulse.</p>
+      <div class="tags"><span>4 Layers</span><span>3 Junctions</span><span>3 Terminals</span></div>
+    </div>
+    <div class="card">
+      <h3>Why is it important?</h3>
+      <p>✓ Controls high electrical power</p>
+      <p>✓ Works as an electronic switch</p>
+      <p>✓ Used in controlled rectifiers</p>
+      <p>✓ Used in motor and heater control</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">02 / PHYSICAL CONSTRUCTION</p>
+  <h2>Inside the <span>SCR</span></h2>
+  <p class="subtitle">Four alternating semiconductor layers form three PN junctions.</p>
+  <div class="construction card">
+    <div class="terminal">ANODE (A)</div>
+    <div class="layer p">P₁</div>
+    <div class="junction">J₁</div>
+    <div class="layer n">N₁</div>
+    <div class="junction">J₂</div>
+    <div class="layer p">P₂ <small>GATE CONNECTED</small></div>
+    <div class="junction">J₃</div>
+    <div class="layer n">N₂</div>
+    <div class="terminal">CATHODE (K)</div>
+    <div class="gate-label">GATE (G) → P₂</div>
+  </div>
+  <p class="note">Silicon is preferred because of its low leakage current, thermal stability and high voltage/current handling capability.</p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">03 / THREE PN JUNCTIONS</p>
+  <h2>Understanding the <span>junctions</span></h2>
+  <div class="three-column">
+    <div class="card"><h1 class="cyan">J₁</h1><h3>P₁ – N₁</h3><p>First outer junction near the anode.</p></div>
+    <div class="card"><h1 class="cyan">J₂</h1><h3>N₁ – P₂</h3><p>Middle junction. It blocks current in forward-blocking mode.</p></div>
+    <div class="card"><h1 class="cyan">J₃</h1><h3>P₂ – N₂</h3><p>Third outer junction near the cathode.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">04 / OPERATING PRINCIPLE</p>
+  <h2>Three operating <span>modes</span></h2>
+  <div class="mode-buttons">
+    <button onclick="setMode('reverse')">Reverse Blocking</button>
+    <button onclick="setMode('forward')">Forward Blocking</button>
+    <button onclick="setMode('on')">Forward Conduction</button>
+  </div>
+  <div class="card mode-card">
+    <div class="mode-layers">
+      <div class="layer p">P₁</div>
+      <div class="layer n">N₁</div>
+      <div class="layer p">P₂</div>
+      <div class="layer n">N₂</div>
+      <div id="particles"></div>
+    </div>
+    <h3 id="modeTitle">Reverse Blocking Mode</h3>
+    <p id="modeDescription">Anode is negative and cathode is positive. J₁ and J₃ are reverse biased, while J₂ is forward biased. Only negligible reverse leakage current flows.</p>
+    <h3 id="modeState" class="orange">SCR OFF</h3>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">05 / GATE TRIGGERING</p>
+  <h2>How does SCR turn <span>ON?</span></h2>
+  <div class="two-column">
+    <div class="card">
+      <div class="circuit">
+        <div class="battery">DC</div>
+        <div class="circuit-line"></div>
+        <div class="scr-symbol">SCR</div>
+        <div class="gate-line">GATE</div>
+      </div>
+      <button class="primary" onclick="triggerSCR()">Apply Gate Pulse ⚡</button>
+      <button class="secondary" onclick="resetSCR()">Reset</button>
+    </div>
+    <div class="card">
+      <h3 id="triggerTitle">SCR is OFF</h3>
+      <p id="triggerText">The middle junction J₂ blocks significant current. Apply a positive gate pulse to initiate conduction.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">06 / EQUIVALENT CIRCUIT</p>
+  <h2>Two-transistor <span>analogy</span></h2>
+  <div class="two-column">
+    <div class="card transistor-box">
+      <div class="transistor q1">Q₁<br>PNP</div>
+      <div class="feedback">↻</div>
+      <div class="transistor q2">Q₂<br>NPN</div>
+      <p>Regenerative feedback</p>
+    </div>
+    <div class="card">
+      <h3>Working</h3>
+      <p>1. Gate current activates Q₂.</p>
+      <p>2. Q₂ collector current activates Q₁.</p>
+      <p>3. Q₁ collector current activates Q₂.</p>
+      <p>4. Both transistors reinforce one another.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">07 / MATHEMATICAL DERIVATION</p>
+  <h2>Anode current <span>derivation</span></h2>
+  <div class="card equations">
+    <p>1. Q₁: I<sub>C1</sub> = α₁I<sub>A</sub> + I<sub>CBO1</sub></p>
+    <p>2. Q₂: I<sub>C2</sub> = α₂I<sub>K</sub> + I<sub>CBO2</sub></p>
+    <p>3. I<sub>A</sub> = I<sub>C1</sub> + I<sub>C2</sub></p>
+    <p>4. I<sub>K</sub> = I<sub>A</sub> + I<sub>G</sub></p>
+    <p>5. I<sub>A</sub>[1 − (α₁ + α₂)] = α₂I<sub>G</sub> + I<sub>CBO1</sub> + I<sub>CBO2</sub></p>
+    <div class="final-equation">
+      I<sub>A</sub> =
+      (α₂I<sub>G</sub> + I<sub>CBO1</sub> + I<sub>CBO2</sub>)
+      / [1 − (α₁ + α₂)]
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">08 / REGENERATIVE ACTION</p>
+  <h2>Why does SCR remain <span>ON?</span></h2>
+  <div class="card">
+    <div class="feedback-animation">
+      <div class="transistor q1">Q₁</div>
+      <div class="feedback">↻</div>
+      <div class="transistor q2">Q₂</div>
+    </div>
+   <button class="primary" onclick="latch()">Show next step →</button>
+    <h3 id="latchText">Waiting for gate pulse...</h3>
+    <p>As α₁ + α₂ approaches 1, anode current rises sharply. The two transistors sustain each other's conduction.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">09 / DEVICE CHARACTERISTICS</p>
+  <h2>V-I <span>characteristics</span></h2>
+  <div class="card">
+    <svg viewBox="0 0 600 350" class="graph">
+      <path d="M40 175 H570 M300 320 V25" stroke="#9bb1c7" stroke-width="2" fill="none"/>
+      <text x="560" y="198" fill="white">VAK</text>
+      <text x="315" y="30" fill="white">IA</text>
+      <path d="M300 175 Q400 175 460 165 Q485 140 490 65" stroke="#42e5dc" stroke-width="4" fill="none"/>
+      <path d="M300 175 Q230 175 90 174" stroke="#4a9dff" stroke-width="4" fill="none"/>
+      <path d="M300 175 Q390 174 440 165 Q465 140 468 65" stroke="#ffb65c" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+      <text x="465" y="45" fill="#42e5dc">ON</text>
+      <text x="410" y="205" fill="#ffb65c">VBO</text>
+      <text x="70" y="155" fill="#4a9dff">Reverse blocking</text>
+      <text x="340" y="155" fill="#4a9dff">Forward blocking</text>
+    </svg>
+    <p class="note">Simplified conceptual graph. Actual SCR characteristics depend on the device and gate current.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">10 / IMPORTANT PARAMETERS</p>
+  <h2>VBO, IL and <span>IH</span></h2>
+  <div class="three-column">
+    <div class="card"><h1 class="cyan">VBO</h1><h3>Breakover voltage</h3><p>Minimum forward voltage that turns on the SCR with gate open.</p></div>
+    <div class="card"><h1 class="cyan">IL</h1><h3>Latching current</h3><p>Minimum current needed immediately after triggering to keep SCR ON after gate removal.</p></div>
+    <div class="card"><h1 class="cyan">IH</h1><h3>Holding current</h3><p>Minimum current needed to keep an already conducting SCR ON.</p></div>
+  </div>
+  <div class="card">
+    <h3>Interactive current demonstration</h3>
+    <input type="range" min="0" max="100" value="75" id="currentSlider">
+    <h3 id="currentValue">75% — SCR ON</h3>
+    <p>Important relationship: I<sub>L</sub> &gt; I<sub>H</sub>.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">11 / REAL-WORLD APPLICATIONS</p>
+  <h2>SCR in <span>real life</span></h2>
+  <div class="application-grid">
+    <button onclick="showApp('dimmer')">💡 Light dimmer</button>
+    <button onclick="showApp('motor')">⚙️ DC motor</button>
+    <button onclick="showApp('crowbar')">🛡️ Crowbar protection</button>
+    <button onclick="showApp('charger')">🔋 Battery charger</button>
+    <button onclick="showApp('inverter')">🔌 Inverter</button>
+    <button onclick="showApp('heater')">♨️ Heater control</button>
+  </div>
+  <div class="card">
+    <div class="app-visual" id="appVisual">💡</div>
+    <h3 id="appTitle">Light dimmer</h3>
+    <p id="appDescription">An SCR-based AC controller changes the firing angle to control power delivered to a lamp. Practical AC controllers may use two SCRs in antiparallel.</p>
+    <div class="video-placeholder">▶ REAL VIDEO DEMONSTRATION SLOT</div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">12 / QUICK REVISION</p>
+  <h2>Remember the <span>essentials</span></h2>
+  <div class="three-column">
+    <div class="card"><h3>Construction</h3><p>PNPN, three junctions and three terminals.</p></div>
+    <div class="card"><h3>Working</h3><p>Three modes: reverse blocking, forward blocking and forward conduction.</p></div>
+    <div class="card"><h3>Triggering</h3><p>Gate pulse initiates conduction.</p></div>
+    <div class="card"><h3>Regeneration</h3><p>Two-transistor feedback sustains conduction.</p></div>
+    <div class="card"><h3>Parameters</h3><p>VBO, IL and IH.</p></div>
+    <div class="card"><h3>Applications</h3><p>Rectifiers, motor control and protection.</p></div>
+  </div>
+</section>
+
+<section class="slide final-slide">
+  <p class="eyebrow">END OF PRESENTATION</p>
+  <h1>THANK <span>YOU!</span></h1>
+  <p>Questions? Let's discuss how the SCR controls power.</p>
+  <button class="primary" onclick="goToSlide(0)">↻ Restart presentation</button>
+</section>
+
+</main>
+
+<footer>
+  <button onclick="prevSlide()">←</button>
+  <div class="progress"><div id="progressBar"></div></div>
+  <span id="slideName">INTRODUCTION</span>
+  <button onclick="nextSlide()">→</button>
+  <button onclick="toggleFullscreen()">⛶</button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
